@@ -228,7 +228,10 @@
                             <h3>File đơn hàng</h3>
                             <p>CSV hoặc Excel từ Facebook, Zalo, sàn TMĐT hay file quản lý riêng.</p>
                             <input type="file" id="file-orders" accept=".csv,.xlsx,.xls" hidden>
-                            <button class="btn btn-file" onclick="document.getElementById('file-orders').click()">Chọn file đơn hàng</button>
+                            <div style="display: flex; gap: 0.5rem; justify-content: center; align-items: center;">
+                                <button class="btn btn-file" onclick="document.getElementById('file-orders').click()">Chọn file đơn hàng</button>
+                                <button class="btn btn-clear-file" id="btn-clear-orders" style="display:none; background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; padding: 6px 12px; border-radius: 6px; font-weight: 500; font-size: 0.85rem;" onclick="clearUploadedFile('orders')">✕ Xóa file</button>
+                            </div>
                             <div class="file-name" id="file-orders-name">Chưa chọn file</div>
                         </article>
                         <article class="upload-box">
@@ -237,7 +240,10 @@
                             <h3>File sao kê</h3>
                             <p>CSV hoặc Excel từ ngân hàng, với cột tiền vào và nội dung giao dịch.</p>
                             <input type="file" id="file-transfers" accept=".csv,.xlsx,.xls" hidden>
-                            <button class="btn btn-file" onclick="document.getElementById('file-transfers').click()">Chọn file sao kê</button>
+                            <div style="display: flex; gap: 0.5rem; justify-content: center; align-items: center;">
+                                <button class="btn btn-file" onclick="document.getElementById('file-transfers').click()">Chọn file sao kê</button>
+                                <button class="btn btn-clear-file" id="btn-clear-transfers" style="display:none; background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; padding: 6px 12px; border-radius: 6px; font-weight: 500; font-size: 0.85rem;" onclick="clearUploadedFile('transfers')">✕ Xóa file</button>
+                            </div>
                             <div class="file-name" id="file-transfers-name">Chưa chọn file</div>
                         </article>
                         <article class="upload-box upload-box-optional">
@@ -246,7 +252,10 @@
                             <h3>Hóa đơn điện tử</h3>
                             <p>Tùy chọn · XML theo Thông tư 78 / Nghị định 123.</p>
                             <input type="file" id="file-xml" accept=".xml" hidden>
-                            <button class="btn btn-file" onclick="document.getElementById('file-xml').click()">Chọn file XML</button>
+                            <div style="display: flex; gap: 0.5rem; justify-content: center; align-items: center;">
+                                <button class="btn btn-file" onclick="document.getElementById('file-xml').click()">Chọn file XML</button>
+                                <button class="btn btn-clear-file" id="btn-clear-xml" style="display:none; background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; padding: 6px 12px; border-radius: 6px; font-weight: 500; font-size: 0.85rem;" onclick="clearUploadedFile('xml')">✕ Xóa file</button>
+                            </div>
                             <div class="file-name" id="file-xml-name">Chưa chọn file</div>
                         </article>
                     </div>
@@ -368,6 +377,6 @@
         </div>
     </div>
 
-    <script src="app.js?v=2.0.0"></script>
+    <script src="app.js?v=3.0.0"></script>
 </body>
 </html>

@@ -134,42 +134,48 @@ function selectFile(event, type) {
         transfers: "file-transfers-name",
         xml: "file-xml-name"
     };
+    const clearBtns = {
+        orders: "btn-clear-orders",
+        transfers: "btn-clear-transfers",
+        xml: "btn-clear-xml"
+    };
     document.getElementById(labels[type]).textContent = `${file.name} · ${formatFileSize(file.size)} · Sẵn sàng`;
+    const clearBtn = document.getElementById(clearBtns[type]);
+    if (clearBtn) clearBtn.style.display = "inline-block";
 
     if (APP_STATE.files.orders && APP_STATE.files.transfers) {
-        showToast("Đã đủ dữ liệu. Nhấn “Chạy Engine Đối Soát” để bắt đầu.", "success");
+        showToast("Đã đủ dữ liệu. Nhấn “Bắt đầu đối soát” để khởi chạy.", "success");
     }
 }
 
-async function loadDemoData() {
-    if (APP_STATE.isBusy) return;
-    setBusy(true, "Đang nạp dữ liệu mẫu...");
-    try {
-        await fetch(`${API_BASE}/reset-session`, { method: "POST", headers: sessionHeaders() });
-        const response = await fetch(`${API_BASE}/sample-data`);
-        const payload = await parseApiResponse(response);
-        APP_STATE.sourceMode = "demo";
-        APP_STATE.demoPayload = payload;
-        APP_STATE.files = { orders: null, transfers: null, xml: null };
-        APP_STATE.filesDirty = false;
+function clearUploadedFile(type) {
+    APP_STATE.files[type] = null;
+    const fileInputs = { orders: "file-orders", transfers: "file-transfers", xml: "file-xml" };
+    const labels = { orders: "file-orders-name", transfers: "file-transfers-name", xml: "file-xml-name" };
+    const clearBtns = { orders: "btn-clear-orders", transfers: "btn-clear-transfers", xml: "btn-clear-xml" };
 
-        document.getElementById("file-orders-name").textContent = `${payload.orders.length} đơn hàng mẫu · Sẵn sàng`;
-        document.getElementById("file-transfers-name").textContent = `${payload.transfers.length} giao dịch mẫu · Sẵn sàng`;
-        document.getElementById("file-xml-name").textContent = "Hóa đơn mẫu 1K26TAA_0001001 · Sẵn sàng";
+    const inputElem = document.getElementById(fileInputs[type]);
+    if (inputElem) inputElem.value = "";
+    document.getElementById(labels[type]).textContent = "Chưa chọn file";
+    const clearBtn = document.getElementById(clearBtns[type]);
+    if (clearBtn) clearBtn.style.display = "none";
 
-        await reconcileCurrentSource();
-        setActiveTab("tab-dashboard");
-        showToast("Đã đối soát dữ liệu mẫu thành công.", "success");
-    } catch (error) {
-        showToast(error.message, "error", 7000);
-    } finally {
-        setBusy(false);
+    if (!APP_STATE.files.orders && !APP_STATE.files.transfers && !APP_STATE.files.xml) {
+        APP_STATE.sourceMode = null;
     }
+    APP_STATE.filesDirty = true;
+    clearResultView();
+    const nameMap = { orders: "đơn hàng", transfers: "sao kê ngân hàng", xml: "XML hóa đơn" };
+    showToast(`Đã xóa file ${nameMap[type]}. Bạn có thể chọn file khác.`, "info");
+}
+
+async function loadDemoData() {
+    return loadDemoData200();
 }
 
 async function loadDemoData200() {
     if (APP_STATE.isBusy) return;
-    setBusy(true, "Đang tạo 200 mẫu dữ liệu test đối soát...");
+    setBusy(true, "Đang nạp 200 mẫu dữ liệu test đối soát...");
     try {
         await fetch(`${API_BASE}/reset-session`, { method: "POST", headers: sessionHeaders() });
         const response = await fetch(`${API_BASE}/sample-data?count=200`);
@@ -182,6 +188,11 @@ async function loadDemoData200() {
         document.getElementById("file-orders-name").textContent = `${payload.orders.length} đơn hàng mẫu · Sẵn sàng`;
         document.getElementById("file-transfers-name").textContent = `${payload.transfers.length} giao dịch mẫu · Sẵn sàng`;
         document.getElementById("file-xml-name").textContent = "Hóa đơn mẫu 1K26TAA_0001001 · Sẵn sàng";
+
+        ["btn-clear-orders", "btn-clear-transfers", "btn-clear-xml"].forEach((id) => {
+            const b = document.getElementById(id);
+            if (b) b.style.display = "none";
+        });
 
         await reconcileCurrentSource();
         setActiveTab("tab-dashboard");
