@@ -1,0 +1,21 @@
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8000"
+    environment:
+      - ENVIRONMENT=production
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate --url http://web:8000
+    depends_on:
+      web:
+        condition: service_healthy
+    restart: unless-stopped

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ĐốiSoát.AI giúp hộ kinh doanh ghép đơn hàng, chuyển khoản và hóa đơn trong một ca làm việc rõ ràng.">
+    <title>ĐốiSoát.AI — Chốt sổ nhẹ nhàng hơn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">ĐS</div>
+                <div class="brand-copy">
+                    <strong>ĐốiSoát.AI</strong>
+                    <span>phòng chốt sổ</span>
+                </div>
+            </div>
+
+            <div class="shift-note">
+                <span class="eyebrow">Ca làm việc</span>
+                <strong>Đối soát hôm nay</strong>
+                <p>Đi từ dữ liệu thô đến báo cáo trong 5 bước.</p>
+            </div>
+
+            <nav class="nav-menu" aria-label="Quy trình đối soát">
+                <button class="nav-item active" data-tab="tab-dashboard">
+                    <span class="nav-number">01</span>
+                    <span><strong>Tổng quan</strong><small>Nhìn nhanh tình hình</small></span>
+                </button>
+                <button class="nav-item" data-tab="tab-upload">
+                    <span class="nav-number">02</span>
+                    <span><strong>Nạp dữ liệu</strong><small>Đơn, sao kê, XML</small></span>
+                </button>
+                <button class="nav-item" data-tab="tab-mapping">
+                    <span class="nav-number">03</span>
+                    <span><strong>Kiểm tra cột</strong><small>Chuẩn hóa đầu vào</small></span>
+                </button>
+                <button class="nav-item" data-tab="tab-review">
+                    <span class="nav-number">04</span>
+                    <span><strong>Duyệt ngoại lệ</strong><small>Quyết định có lý do</small></span>
+                    <span class="badge-count" id="review-pending-badge">0</span>
+                </button>
+                <button class="nav-item" data-tab="tab-export">
+                    <span class="nav-number">05</span>
+                    <span><strong>Chốt báo cáo</strong><small>Tải file cho kế toán</small></span>
+                </button>
+                <button class="nav-item nav-item-soft" data-tab="tab-pricing">
+                    <span class="nav-number">★</span>
+                    <span><strong>Góc thử nghiệm</strong><small>Checklist cho pilot</small></span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="operator-avatar">HKD</div>
+                <div>
+                    <strong>Cửa hàng mẫu</strong>
+                    <span>MVP · mỗi trình duyệt một phiên riêng</span>
+                </div>
+            </div>
+        </aside>
+
+        <div class="workspace">
+            <header class="top-header">
+                <div class="page-title">
+                    <span class="eyebrow">ĐốiSoát.AI / ca hiện tại</span>
+                    <h1 id="current-tab-title">Tổng quan đối soát doanh thu</h1>
+                    <p id="current-tab-sub">Một nguồn dữ liệu thống nhất từ đơn hàng, ngân hàng và hóa đơn điện tử</p>
+                </div>
+                <div class="header-actions">
+                    <button id="btn-load-demo" class="btn btn-quiet">
+                        <span aria-hidden="true">↻</span>
+                        Thử dữ liệu mẫu
+                    </button>
+                    <button id="btn-run-matching" class="btn btn-primary">
+                        <span aria-hidden="true">→</span>
+                        Bắt đầu đối soát
+                    </button>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <section id="tab-dashboard" class="tab-pane active">
+                    <div class="dashboard-intro">
+                        <div>
+                            <span class="eyebrow">Bàn làm việc</span>
+                            <h2>Chốt sổ mà không phải dò từng dòng.</h2>
+                            <p>Nạp dữ liệu, xem máy gợi ý, rồi chính bạn quyết định những trường hợp chưa rõ.</p>
+                        </div>
+                        <div class="today-card">
+                            <span>Quy tắc an toàn</span>
+                            <strong>≥ 90%</strong>
+                            <p>được khớp tự động</p>
+                        </div>
+                    </div>
+
+                    <div id="anomaly-container" class="anomaly-container"></div>
+
+                    <div class="kpi-grid">
+                        <article class="kpi-card kpi-ink">
+                            <span class="kpi-index">01</span>
+                            <div class="kpi-label">Tổng đơn hàng</div>
+                            <div class="kpi-value" id="kpi-total-orders">0</div>
+                            <div class="kpi-sub">Dòng dữ liệu đầu vào</div>
+                        </article>
+                        <article class="kpi-card kpi-sage">
+                            <span class="kpi-index">02</span>
+                            <div class="kpi-label">Giao dịch ngân hàng</div>
+                            <div class="kpi-value" id="kpi-total-transfers">0</div>
+                            <div class="kpi-sub">Khoản tiền cần ghép</div>
+                        </article>
+                        <article class="kpi-card kpi-mint">
+                            <span class="kpi-index">03</span>
+                            <div class="kpi-label">Đã đối soát an toàn</div>
+                            <div class="kpi-value" id="kpi-auto-matched">0</div>
+                            <div class="kpi-sub" id="kpi-auto-rate">Tỷ lệ hoàn tất: 0%</div>
+                        </article>
+                        <article class="kpi-card kpi-sun">
+                            <span class="kpi-index">04</span>
+                            <div class="kpi-label">Cần bạn duyệt</div>
+                            <div class="kpi-value" id="kpi-needs-review">0</div>
+                            <div class="kpi-sub">Có lý do kèm theo</div>
+                        </article>
+                        <article class="kpi-card kpi-coral">
+                            <span class="kpi-index">05</span>
+                            <div class="kpi-label">Đơn chưa thấy tiền</div>
+                            <div class="kpi-value" id="kpi-unpaid">0</div>
+                            <div class="kpi-sub">Cần theo dõi tiếp</div>
+                        </article>
+                    </div>
+
+                    <div class="section-card ledger-card">
+                        <div class="card-header">
+                            <div>
+                                <span class="eyebrow">Sổ ghép nối</span>
+                                <h3>Kết quả gần nhất</h3>
+                            </div>
+                            <div class="filters" aria-label="Lọc trạng thái">
+                                <button class="filter-chip active" data-filter="ALL">Tất cả</button>
+                                <button class="filter-chip" data-filter="AUTO_MATCHED">Tự động</button>
+                                <button class="filter-chip" data-filter="NEEDS_CONFIRMATION">Cần duyệt</button>
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table" id="dashboard-table">
+                                <thead>
+                                    <tr>
+                                        <th>Mã đơn</th>
+                                        <th>Khách hàng</th>
+                                        <th>Tiền đơn</th>
+                                        <th>Tiền ngân hàng</th>
+                                        <th>Hóa đơn XML</th>
+                                        <th>Nội dung chuyển khoản</th>
+                                        <th>Tin cậy</th>
+                                        <th>Trạng thái</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashboard-table-body">
+                                    <tr>
+                                        <td colspan="8" class="text-center empty-state">Chưa có dữ liệu. Thử dữ liệu mẫu để xem toàn bộ hành trình.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="tab-upload" class="tab-pane">
+                    <div class="section-lead">
+                        <span class="step-pill">Bước 02</span>
+                        <div>
+                            <h2>Đặt ba nguồn dữ liệu lên cùng một bàn.</h2>
+                            <p>Hai file đầu là bắt buộc. XML có thể thêm sau nếu bạn muốn kiểm tra ba chiều.</p>
+                        </div>
+                    </div>
+                    <div class="upload-grid">
+                        <article class="upload-box">
+                            <span class="upload-step">A</span>
+                            <div class="upload-icon">Đơn</div>
+                            <h3>File đơn hàng</h3>
+                            <p>CSV hoặc Excel từ Facebook, Zalo, sàn TMĐT hay file quản lý riêng.</p>
+                            <input type="file" id="file-orders" accept=".csv,.xlsx,.xls" hidden>
+                            <button class="btn btn-file" onclick="document.getElementById('file-orders').click()">Chọn file đơn hàng</button>
+                            <div class="file-name" id="file-orders-name">Chưa chọn file</div>
+                        </article>
+                        <article class="upload-box">
+                            <span class="upload-step">B</span>
+                            <div class="upload-icon">Tiền</div>
+                            <h3>File sao kê</h3>
+                            <p>CSV hoặc Excel từ ngân hàng, với cột tiền vào và nội dung giao dịch.</p>
+                            <input type="file" id="file-transfers" accept=".csv,.xlsx,.xls" hidden>
+                            <button class="btn btn-file" onclick="document.getElementById('file-transfers').click()">Chọn file sao kê</button>
+                            <div class="file-name" id="file-transfers-name">Chưa chọn file</div>
+                        </article>
+                        <article class="upload-box upload-box-optional">
+                            <span class="upload-step">C</span>
+                            <div class="upload-icon">XML</div>
+                            <h3>Hóa đơn điện tử</h3>
+                            <p>Tùy chọn · XML theo Thông tư 78 / Nghị định 123.</p>
+                            <input type="file" id="file-xml" accept=".xml" hidden>
+                            <button class="btn btn-file" onclick="document.getElementById('file-xml').click()">Chọn file XML</button>
+                            <div class="file-name" id="file-xml-name">Chưa chọn file</div>
+                        </article>
+                    </div>
+                    <div class="privacy-note"><strong>Dữ liệu của bạn ở đâu?</strong><span>File được truyền mã hóa tới máy chủ thử nghiệm trên máy chủ nhà phát triển, xử lý trong bộ nhớ và không lưu xuống ổ đĩa.</span></div>
+                </section>
+
+                <section id="tab-mapping" class="tab-pane">
+                    <div class="section-lead">
+                        <span class="step-pill">Bước 03</span>
+                        <div>
+                            <h2>Tên cột quen thuộc được nhận diện tự động.</h2>
+                            <p>Không cần đổi file nếu bạn đang dùng các cách gọi phổ biến dưới đây.</p>
+                        </div>
+                    </div>
+                    <div class="mapping-grid">
+                        <article class="mapping-group">
+                            <span class="mapping-tag">File đơn hàng</span>
+                            <h3>Thông tin bán hàng</h3>
+                            <div class="mapping-row"><span>Mã đơn</span><select id="map-order-id" disabled><option>order_id / ma_don</option></select></div>
+                            <div class="mapping-row"><span>Tên khách</span><select id="map-order-name" disabled><option>customer_name / ten_khach</option></select></div>
+                            <div class="mapping-row"><span>Số tiền</span><select id="map-order-amount" disabled><option>amount / so_tien</option></select></div>
+                            <div class="mapping-row"><span>Điện thoại</span><select id="map-order-phone" disabled><option>phone / sdt</option></select></div>
+                        </article>
+                        <article class="mapping-group mapping-group-dark">
+                            <span class="mapping-tag">File sao kê</span>
+                            <h3>Thông tin dòng tiền</h3>
+                            <div class="mapping-row"><span>Mã giao dịch</span><select id="map-tx-id" disabled><option>tx_id / ma_giao_dich</option></select></div>
+                            <div class="mapping-row"><span>Nội dung</span><select id="map-tx-desc" disabled><option>description / noi_dung</option></select></div>
+                            <div class="mapping-row"><span>Tiền vào</span><select id="map-tx-amount" disabled><option>amount / tien_vao</option></select></div>
+                            <div class="mapping-row"><span>Ngày giao dịch</span><select id="map-tx-date" disabled><option>date / ngay_giao_dich</option></select></div>
+                        </article>
+                    </div>
+                    <div class="format-guide">
+                        <span class="eyebrow">Mẹo nhỏ</span>
+                        <p>Mã đơn rõ như <strong>DH1001</strong> trong nội dung chuyển khoản sẽ giúp độ tin cậy tăng đáng kể.</p>
+                    </div>
+                </section>
+
+                <section id="tab-review" class="tab-pane">
+                    <div class="section-lead">
+                        <span class="step-pill">Bước 04</span>
+                        <div>
+                            <h2>Máy gợi ý. Bạn là người chốt.</h2>
+                            <p>Mỗi trường hợp đều có điểm tin cậy và lý do để bạn không phải quyết định trong mơ hồ.</p>
+                        </div>
+                    </div>
+                    <div class="section-card">
+                        <div class="card-header">
+                            <div><span class="eyebrow">Hàng đợi</span><h3>Giao dịch cần làm rõ</h3></div>
+                            <span class="human-note">Human in the loop</span>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table review-table">
+                                <thead>
+                                    <tr>
+                                        <th>Đơn hàng</th>
+                                        <th>Giao dịch nổi bật</th>
+                                        <th>Điểm & lý do</th>
+                                        <th>Trạng thái</th>
+                                        <th>Quyết định</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="review-table-body">
+                                    <tr><td colspan="5" class="text-center empty-state">Chưa có giao dịch cần duyệt.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="tab-export" class="tab-pane">
+                    <div class="section-lead">
+                        <span class="step-pill">Bước 05</span>
+                        <div>
+                            <h2>Chỉ chốt những con số đã có căn cứ.</h2>
+                            <p>Doanh thu đã xác nhận được tách khỏi tiền đang chờ duyệt và khoản chưa rõ nguồn.</p>
+                        </div>
+                    </div>
+                    <div class="export-layout">
+                        <div class="export-copy">
+                            <span class="eyebrow">Bản giao kế toán</span>
+                            <h3>Một file, đủ bốn nhóm dữ liệu.</h3>
+                            <p>Đã khớp · Cần làm rõ · Đơn chưa thu · Tiền chưa gán.</p>
+                            <button id="btn-export-excel" class="btn btn-primary btn-download">Tải báo cáo đối soát (.csv) <span>↓</span></button>
+                        </div>
+                        <div class="export-preview" id="export-preview-container">
+                            <div class="preview-heading"><span>Bản xem trước</span><small>Cập nhật theo quyết định của bạn</small></div>
+                            <div id="export-preview-stats"><div class="empty-state">Chạy đối soát để xem báo cáo.</div></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="tab-pricing" class="tab-pane">
+                    <div class="pilot-hero">
+                        <span class="eyebrow">Góc thử nghiệm</span>
+                        <h2>Một buổi pilot tốt không cần dữ liệu hoàn hảo.</h2>
+                        <p>Chọn một ngày bán hàng thật, đi hết quy trình và ghi lại nơi bạn phải dừng lại suy nghĩ.</p>
+                    </div>
+                    <div class="pilot-grid">
+                        <article><span>01</span><h3>Chọn ca nhỏ</h3><p>Khoảng 20–100 đơn là đủ để nhìn thấy điểm mạnh và điểm vướng.</p></article>
+                        <article><span>02</span><h3>Duyệt bằng lý do</h3><p>Đừng chỉ nhìn điểm số; kiểm tra xem lời giải thích có giúp bạn quyết định không.</p></article>
+                        <article><span>03</span><h3>So với cách cũ</h3><p>Ghi lại thời gian tiết kiệm và những bước vẫn phải làm bằng tay.</p></article>
+                    </div>
+                    <div class="feedback-card">
+                        <div>
+                            <span class="eyebrow">Ghi chú thử nghiệm</span>
+                            <h3>Điều gì khiến bạn chưa dám bấm “xác nhận”?</h3>
+                            <p>Form này chỉ mô phỏng trong MVP và không gửi dữ liệu ra ngoài.</p>
+                        </div>
+                        <div class="feedback-form">
+                            <label>Người thử nghiệm<input type="text" id="lead-name" placeholder="Tên của bạn"></label>
+                            <label>Số điện thoại / Zalo<input type="text" id="lead-phone" placeholder="Dùng để minh họa"></label>
+                            <label>Kênh bán hàng<select id="lead-channel"><option>Facebook / Zalo</option><option>Shopee / TikTok Shop</option><option>Cửa hàng trực tiếp</option></select></label>
+                            <button class="btn btn-primary" onclick="submitLeadForm()">Lưu ghi chú thử nghiệm</button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

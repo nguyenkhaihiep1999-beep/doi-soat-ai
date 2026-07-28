@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Hướng Dẫn Sử Dụng - ĐốiSoát.AI</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 18mm 15mm 18mm 15mm;
+            @bottom-right {
+                content: counter(page);
+            }
+        }
+        
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, Arial, sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            font-size: 13px;
+            background-color: #ffffff;
+        }
+
+        /* Header / Cover section */
+        .header-banner {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%);
+            color: #ffffff;
+            padding: 28px 32px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(49, 46, 129, 0.15);
+        }
+
+        .header-banner h1 {
+            margin: 0 0 8px 0;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+        }
+
+        .header-banner .subtitle {
+            font-size: 14px;
+            color: #c7d2fe;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .header-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #e0e7ff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* General Typography */
+        h2 {
+            color: #1e1b4b;
+            font-size: 16px;
+            border-bottom: 2px solid #e0e7ff;
+            padding-bottom: 6px;
+            margin-top: 22px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            page-break-after: avoid;
+        }
+
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background-color: #4f46e5;
+            border-radius: 3px;
+        }
+
+        h3 {
+            color: #334155;
+            font-size: 14px;
+            margin-top: 14px;
+            margin-bottom: 6px;
+            page-break-after: avoid;
+        }
+
+        p {
+            margin: 0 0 10px 0;
+            color: #334155;
+        }
+
+        /* Step Guide Cards */
+        .step-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .step-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #4f46e5;
+            border-radius: 8px;
+            padding: 12px 16px;
+            page-break-inside: avoid;
+        }
+
+        .step-title {
+            font-weight: 700;
+            color: #1e1b4b;
+            font-size: 13.5px;
+            margin-bottom: 4px;
+        }
+
+        .step-desc {
+            color: #475569;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 18px 0;
+            font-size: 12px;
+            page-break-inside: avoid;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            font-weight: 700;
+            text-align: left;
+            padding: 8px 12px;
+            border: 1px solid #cbd5e1;
+        }
+
+        td {
+            padding: 8px 12px;
+            border: 1px solid #e2e8f0;
+            color: #334155;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 10.5px;
+            font-weight: 700;
+        }
+
+        .badge-red {
+            background-color: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        .badge-amber {
+            background-color: #fffbebfb;
+            color: #d97706;
+            border: 1px solid #fde68a;
+        }
+
+        .badge-blue {
+            background-color: #eff6ff;
+            color: #2563eb;
+            border: 1px solid #bfdbfe;
+        }
+
+        .badge-green {
+            background-color: #f0fdf4;
+            color: #16a34a;
+            border: 1px solid #bbf7d0;
+        }
+
+        /* Code & Callout boxes */
+        .code-block {
+            background-color: #0f172a;
+            color: #38bdf8;
+            font-family: 'Consolas', 'Courier New', monospace;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 11px;
+            line-height: 1.5;
+            margin: 8px 0 12px 0;
+            word-break: break-all;
+            page-break-inside: avoid;
+        }
+
+        .callout {
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-left: 4px solid #3b82f6;
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin: 12px 0;
+            font-size: 12px;
+            color: #1e40af;
+            page-break-inside: avoid;
+        }
+
+        .callout-warning {
+            background-color: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 4px solid #f59e0b;
+            color: #92400e;
+        }
+
+        /* Architecture Grid */
+        .grid-2 {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .grid-col {
+            flex: 1;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            page-break-inside: avoid;
+        }
+
+        .agent-title {
+            font-weight: 700;
+            color: #4f46e5;
+            font-size: 12.5px;
+            margin-bottom: 4px;
+        }
+
+        .footer-note {
+            margin-top: 30px;
+            padding-top: 12px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Title -->
+    <div class="header-banner">
+        <h1>ĐốiSoát.AI — Hướng Dẫn Sử Dụng Hệ Thống</h1>
+        <div class="subtitle">Nền tảng đối chiếu Đơn hàng, Sao kê Ngân hàng & Hóa đơn Điện tử dành cho Kế toán và Hộ kinh doanh</div>
+        <div class="header-tags">
+            <span class="tag">Phiên bản: 1.0 MVP</span>
+            <span class="tag">Tài liệu Vận hành Runbook</span>
+            <span class="tag">4 Agent AI Cốt lõi</span>
+            <span class="tag">Chuẩn Thông tư 78 / NĐ 123</span>
+        </div>
+    </div>
+
+    <!-- Section 1: Overview & AI Agents -->
+    <h2>1. Tổng Quan Kiến Trúc 4 Agent AI Nghiệp Vụ</h2>
+    <p>ĐốiSoát.AI tự động hóa toàn bộ quy trình khớp đơn, phát hiện sai sót thu chi và bóc tách hóa đơn XML thông qua 4 Agent chuyên biệt:</p>
+    
+    <div class="grid-2">
+        <div class="grid-col">
+            <div class="agent-title">1. Ingestion Agent (normalizer.py)</div>
+            <div style="font-size:11.5px; color:#475569;">
+                Tự động làm sạch dữ liệu tiền tệ (VND), chuẩn hóa số điện thoại dạng 10 số <code>0x...</code> và bóc tách mã đơn hàng từ nội dung chuyển khoản ngân hàng.
+            </div>
+        </div>
+        <div class="grid-col">
+            <div class="agent-title">2. Matching Engine (matcher.py)</div>
+            <div style="font-size:11.5px; color:#475569;">
+                Thuật toán ghép đối soát đa quy tắc (Rule-based & Fuzzy matching) tính điểm <b>Confidence Score</b>:
+                <br>• ≥ 90%: Tự động khớp (<span class="badge badge-green">AUTO_MATCHED</span>)
+                <br>• 60% - 89%: Chờ duyệt (<span class="badge badge-amber">NEEDS_CONFIRMATION</span>)
+            </div>
+        </div>
+    </div>
+
+    <div class="grid-2">
+        <div class="grid-col">
+            <div class="agent-title">3. Anomaly Agent (anomaly_agent.py)</div>
+            <div style="font-size:11.5px; color:#475569;">
+                Quét và cảnh báo rủi ro tài chính: Trùng giao dịch (<span class="badge badge-red">DUPLICATE_PAYMENT</span>), Chuyển lệch tiền >10% (<span class="badge badge-red">HIGH_AMOUNT_DISPARITY</span>), Tiền về chưa gán đơn (<span class="badge badge-blue">UNLINKED_HIGH_VALUE</span>).
+            </div>
+        </div>
+        <div class="grid-col">
+            <div class="agent-title">4. Report Agent (report_agent.py) & XML Parser</div>
+            <div style="font-size:11.5px; color:#475569;">
+                Tổng hợp báo cáo doanh thu tự nhiên tiếng Việt, tự động lập Danh sách việc cần làm (Checklist) & Bóc tách Hóa đơn điện tử XML (Thông tư 78).
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 2: 5-Step Operational Guide -->
+    <h2>2. Quy Trình Thao Tác 5 Bước Hàng Ngày</h2>
+
+    <div class="step-container">
+        <div class="step-card">
+            <div class="step-title">Bước 1: Chuẩn Bị File Dữ Liệu Đầu Vào</div>
+            <p class="step-desc">
+                Xuất file dữ liệu từ các kênh bán hàng & ngân hàng của bạn:
+                <br>• <b>File Đơn hàng:</b> Đơn xuất từ Facebook, Zalo, Shopee, TikTok Shop hoặc Excel bán hàng (định dạng .CSV hoặc .XLSX).
+                <br>• <b>File Sao kê Ngân hàng:</b> Tải file lịch sử giao dịch từ app/web ngân hàng (Vietcombank, MB Bank, Techcombank, VPBank...).
+                <br>• <b>File Hóa đơn XML:</b> File hóa đơn điện tử XML tải từ Tổng cục Thuế hoặc nhà cung cấp hóa đơn.
+            </p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-title">Bước 2: Tải File Lên Hệ Thống</div>
+            <p class="step-desc">
+                Mở ứng dụng tại <code>http://localhost:8080</code> (nếu chạy Docker) hoặc <code>http://localhost:8000</code> (nếu chạy Python).
+                <br>• Chuyển sang thẻ <b>"2. Tải file đối soát & XML"</b>.
+                <br>• Chọn 3 file tương ứng hoặc bấm nút <b>"⚡ Nạp Dữ Liệu Mẫu 1-Click"</b> để dùng thử ngay dữ liệu mẫu có sẵn.
+            </p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-title">Bước 3: Kiểm Tra Ánh Xạ Cột (Column Mapping)</div>
+            <p class="step-desc">
+                Chuyển sang thẻ <b>"3. Ánh xạ cột"</b>. Hệ thống sẽ tự động nhận diện các cột dữ liệu. Kế toán kiểm tra lại:
+                <br>• Cột Số tiền giao dịch / Giá trị đơn hàng.
+                <br>• Cột Mã đơn hàng / Nội dung chuyển khoản.
+                <br>• Cột Số điện thoại / Tên khách hàng.
+            </p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-title">Bước 4: Review & Duyệt Các Trường Hợp Mờ (Human-in-the-Loop)</div>
+            <p class="step-desc">
+                Chuyển sang thẻ <b>"4. Review & Duyệt"</b> để xử lý các giao dịch có độ tin cậy từ 60% đến 89%:
+                <br>• Trường hợp khách ghi tên tắt, viết sai mã đơn hoặc chuyển thiếu tiền phí ngân hàng.
+                <br>• Nhấn <b>"Xác nhận"</b> để hoàn tất khớp đơn hoặc <b>"Từ chối"</b> để đưa vào danh sách xử lý riêng.
+            </p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-title">Bước 5: Xem Báo Cáo & Xuất File Kế Toán</div>
+            <p class="step-desc">
+                Chuyển sang thẻ <b>"5. Báo cáo & Xuất file"</b>:
+                <br>• Đọc bản tổng hợp phân tích tình hình thu chi do <b>Report Agent</b> biên soạn bằng ngôn ngữ tự nhiên.
+                <br>• Kiểm tra danh sách <b>Action Items (Checklist công việc)</b>.
+                <br>• Nhấn nút <b>"Tải Báo Cáo Đối Soát (.csv)"</b> để lưu trữ và mở bằng Microsoft Excel.
+            </p>
+        </div>
+    </div>
+
+    <!-- Section 3: Anomaly Handling -->
+    <h2>3. Hướng Dẫn Xử Lý Các Cảnh Báo Rủi Ro (Anomaly Alerts)</h2>
+    
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 25%;">Loại Cảnh Báo</th>
+                <th style="width: 35%;">Nguyên Nhân Sự Cố</th>
+                <th style="width: 40%;">Quy Trình Xử Lý Khuyên Dùng</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><span class="badge badge-red">DUPLICATE_PAYMENT</span><br><b>Trùng tiền chuyển</b></td>
+                <td>Khách hàng hoặc ví điện tử ấn chuyển khoản 2 lần cho cùng 1 đơn hàng.</td>
+                <td>Kiểm tra lịch sử ngân hàng, xác nhận khoản chuyển thừa và thực hiện lập lệnh hoàn tiền cho khách.</td>
+            </tr>
+            <tr>
+                <td><span class="badge badge-red">HIGH_AMOUNT_DISPARITY</span><br><b>Lệch tiền >10%</b></td>
+                <td>Khách chuyển thiếu tiền, tính sai tiền phí ship hoặc nhầm mã đơn hàng khác.</td>
+                <td>Nhấn nút <b>"Từ chối"</b> ở màn hình Review, liên hệ khách hàng để thu bổ sung phần còn thiếu.</td>
+            </tr>
+            <tr>
+                <td><span class="badge badge-blue">UNLINKED_HIGH_VALUE</span><br><b>Tiền về chưa gán đơn</b></td>
+                <td>Khoản tiền ≥ 1.000.000đ về tài khoản nhưng nội dung không ghi mã đơn hàng.</td>
+                <td>Tra cứu SĐT hoặc tên người chuyển khoản trên Zalo/Facebook để xác định và gán thủ công vào đơn hàng.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="callout callout-warning">
+        <b>⚠️ Lưu ý quan trọng cho Kế toán:</b> Mọi giao dịch bị cảnh báo rủi ro sẽ được giữ lại trong danh sách nghi vấn và không tự động hạch toán cho đến khi có sự xác nhận của người dùng.
+    </div>
+
+    <!-- Section 4: System Running Options -->
+    <h2>4. Hướng Dẫn Kỹ Thuật Khởi Chạy Hệ Thống</h2>
+
+    <h3>Cách 1: Khởi chạy trực tiếp bằng Python (Developer / Local)</h3>
+    <div class="code-block">
+cd backend<br>
+pip install -r requirements.txt<br>
+python -m uvicorn app.main:app --reload
+    </div>
+    <p>Sau khi chạy lệnh, truy cập trình duyệt tại địa chỉ: <b>http://localhost:8000</b></p>
+
+    <h3>Cách 2: Khởi chạy bằng Docker (Khuyên dùng cho Sản xuất & Đào tạo)</h3>
+    <div class="code-block">
+docker-compose up --build
+    </div>
+    <p>Sau khi Docker container hoàn tất khởi động, mở trình duyệt tại: <b>http://localhost:8080</b></p>
+
+    <h3>Cách 3: Tạo Link Dùng Thử Công Khai (Public Trial Link - Cloudflare Tunnel)</h3>
+    <p>Chạy script PowerShell sau tại thư mục gốc dự án:</p>
+    <div class="code-block">
+.\START_PUBLIC_TRIAL.ps1
+    </div>
+    <p>Script sẽ tự động build ứng dụng, khởi động Docker và cấp 1 đường link chia sẻ dạng <code>https://...trycloudflare.com</code> để gửi cho đối tác hoặc nhân viên sử dụng thử mà không cần cấu hình IP/tên miền.</p>
+
+    <!-- Footer -->
+    <div class="footer-note">
+        Tài liệu Hướng dẫn sử dụng ĐốiSoát.AI — Xuất bản ngày 24/07/2026. Bản quyền thuộc về Hệ sinh thái ĐốiSoát.AI.
+    </div>
+
+</body>
+</html>

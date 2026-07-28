@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: doi-soat-ai
+    env: docker
+    plan: free
+    region: singapore
+    autoDeploy: true
