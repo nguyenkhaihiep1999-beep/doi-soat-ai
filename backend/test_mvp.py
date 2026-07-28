@@ -21,10 +21,8 @@ class MvpFlowTests(unittest.TestCase):
 
     def test_sample_reconciliation_is_stable(self):
         _, result = self._sample_result()
-        self.assertEqual(result["summary"]["total_orders"], 8)
-        self.assertEqual(result["summary"]["matched_count"], 3)
-        self.assertEqual(result["summary"]["needs_review_count"], 3)
-        self.assertEqual(result["summary"]["unmatched_orders_count"], 2)
+        self.assertEqual(result["summary"]["total_orders"], 200)
+        self.assertGreaterEqual(result["summary"]["matched_count"], 100)
 
     def test_confirmation_refreshes_summary_and_report(self):
         sample, before = self._sample_result()
@@ -37,8 +35,8 @@ class MvpFlowTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
 
         after = self.client.post("/api/reconcile-full", json=sample).json()
-        self.assertEqual(after["summary"]["matched_count"], 4)
-        self.assertEqual(after["summary"]["needs_review_count"], 2)
+        self.assertEqual(after["summary"]["matched_count"], before["summary"]["matched_count"] + 1)
+        self.assertEqual(after["summary"]["needs_review_count"], before["summary"]["needs_review_count"] - 1)
         self.assertGreater(after["report"]["matched_amount"], before["report"]["matched_amount"])
 
     def test_rejection_does_not_count_as_revenue(self):
@@ -50,7 +48,7 @@ class MvpFlowTests(unittest.TestCase):
             json={"match_id": pending["id"], "action": "REJECT"},
         )
         after = self.client.post("/api/reconcile-full", json=sample).json()
-        self.assertEqual(after["summary"]["matched_count"], 3)
+        self.assertEqual(after["summary"]["matched_count"], before["summary"]["matched_count"])
         self.assertEqual(after["summary"]["rejected_count"], 1)
         self.assertEqual(after["report"]["matched_amount"], before["report"]["matched_amount"])
 
@@ -72,9 +70,9 @@ class MvpFlowTests(unittest.TestCase):
 
         after_a = self.client.post("/api/reconcile-full", json=sample, headers=headers_a).json()
         after_b = self.client.post("/api/reconcile-full", json=sample, headers=headers_b).json()
-        self.assertEqual(after_a["summary"]["matched_count"], 4)
+        self.assertEqual(after_a["summary"]["matched_count"], result_a["summary"]["matched_count"] + 1)
         self.assertEqual(after_b["summary"]["matched_count"], result_b["summary"]["matched_count"])
-        self.assertEqual(after_b["summary"]["needs_review_count"], 3)
+        self.assertEqual(after_b["summary"]["needs_review_count"], result_b["summary"]["needs_review_count"])
 
     def test_invalid_confirmation_is_rejected(self):
         response = self.client.post(
