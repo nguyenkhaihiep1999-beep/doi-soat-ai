@@ -52,6 +52,8 @@ function setActiveTab(tabId) {
 
 function initEventListeners() {
     document.getElementById("btn-load-demo").addEventListener("click", loadDemoData);
+    const btn200 = document.getElementById("btn-load-demo-200");
+    if (btn200) btn200.addEventListener("click", loadDemoData200);
     document.getElementById("btn-run-matching").addEventListener("click", runMatchingEngine);
     document.getElementById("btn-export-excel").addEventListener("click", exportReportCSV);
 
@@ -164,76 +166,30 @@ async function loadDemoData() {
     }
 }
 
-async function runMatchingEngine() {
+async function loadDemoData200() {
     if (APP_STATE.isBusy) return;
-    if (!APP_STATE.sourceMode) {
-        showToast("Hãy nạp dữ liệu mẫu hoặc chọn hai file đối soát trước.", "warning");
-        setActiveTab("tab-upload");
-        return;
-    }
-    if (APP_STATE.sourceMode === "files" && (!APP_STATE.files.orders || !APP_STATE.files.transfers)) {
-        showToast("Cần chọn cả file đơn hàng và file sao kê ngân hàng.", "warning");
-        setActiveTab("tab-upload");
-        return;
-    }
-
-    setBusy(true, "Đang phân tích và ghép giao dịch...");
+    setBusy(true, "Đang tạo 200 mẫu dữ liệu test đối soát...");
     try {
+        await fetch(`${API_BASE}/reset-session`, { method: "POST", headers: sessionHeaders() });
+        const response = await fetch(`${API_BASE}/sample-data?count=200`);
+        const payload = await parseApiResponse(response);
+        APP_STATE.sourceMode = "demo";
+        APP_STATE.demoPayload = payload;
+        APP_STATE.files = { orders: null, transfers: null, xml: null };
+        APP_STATE.filesDirty = false;
+
+        document.getElementById("file-orders-name").textContent = `${payload.orders.length} đơn hàng mẫu · Sẵn sàng`;
+        document.getElementById("file-transfers-name").textContent = `${payload.transfers.length} giao dịch mẫu · Sẵn sàng`;
+        document.getElementById("file-xml-name").textContent = "Hóa đơn mẫu 1K26TAA_0001001 · Sẵn sàng";
+
         await reconcileCurrentSource();
         setActiveTab("tab-dashboard");
-        showToast("Đối soát hoàn tất. Các trường hợp cần chú ý đã được đánh dấu.", "success");
+        showToast("Đã đối soát 200 dữ liệu mẫu thành công!", "success");
     } catch (error) {
-        showToast(error.message, "error", 8000);
+        showToast(error.message, "error", 7000);
     } finally {
         setBusy(false);
     }
-}
-
-async function reconcileCurrentSource() {
-    let response;
-    if (APP_STATE.sourceMode === "demo") {
-        response = await fetch(`${API_BASE}/reconcile-full`, {
-            method: "POST",
-            headers: sessionHeaders({ "Content-Type": "application/json" }),
-            body: JSON.stringify({
-                ...APP_STATE.demoPayload,
-                xml_content: demoXmlContent()
-            })
-        });
-    } else {
-        if (APP_STATE.filesDirty) {
-            await fetch(`${API_BASE}/reset-session`, { method: "POST", headers: sessionHeaders() });
-            APP_STATE.filesDirty = false;
-        }
-        const form = new FormData();
-        form.append("orders_file", APP_STATE.files.orders);
-        form.append("transfers_file", APP_STATE.files.transfers);
-        if (APP_STATE.files.xml) form.append("xml_file", APP_STATE.files.xml);
-        response = await fetch(`${API_BASE}/reconcile-files`, {
-            method: "POST",
-            headers: sessionHeaders(),
-            body: form
-        });
-    }
-
-    APP_STATE.result = await parseApiResponse(response);
-    updateUI();
-}
-
-async function parseApiResponse(response) {
-    let payload;
-    try {
-        payload = await response.json();
-    } catch {
-        throw new Error("Máy chủ trả về dữ liệu không hợp lệ.");
-    }
-    if (!response.ok) {
-        const detail = Array.isArray(payload.detail)
-            ? payload.detail.map((item) => item.msg).join(", ")
-            : payload.detail;
-        throw new Error(detail || "Không thể xử lý yêu cầu.");
-    }
-    return payload;
 }
 
 function updateUI() {
@@ -251,6 +207,40 @@ function updateUI() {
     renderDashboardTable();
     renderReviewTable();
     renderExportPreview();
+    updateRevenueUI();
+}
+
+function updateRevenueUI() {
+    if (!APP_STATE.result || !APP_STATE.result.report) return;
+    const report = APP_STATE.result.report;
+    const totalAmt = report.total_orders_amount || 0;
+    const matchedAmt = report.matched_amount || 0;
+    const pendingAmt = report.pending_amount || 0;
+    const unpaidAmt = report.unpaid_amount || 0;
+
+    const matchedPct = totalAmt > 0 ? Math.round((matchedAmt / totalAmt) * 100) : 0;
+    const pendingPct = totalAmt > 0 ? Math.round((pendingAmt / totalAmt) * 100) : 0;
+    const unpaidPct = totalAmt > 0 ? Math.round((unpaidAmt / totalAmt) * 100) : 0;
+
+    const fmt = (v) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(v);
+
+    document.getElementById("rev-total-amt").textContent = fmt(totalAmt);
+    document.getElementById("rev-total-count").textContent = `${APP_STATE.result.summary.total_orders} đơn phát sinh`;
+
+    document.getElementById("rev-matched-amt").textContent = fmt(matchedAmt);
+    document.getElementById("rev-matched-pct").textContent = `Chiếm ${matchedPct}% tổng doanh thu`;
+
+    document.getElementById("rev-pending-amt").textContent = fmt(pendingAmt);
+    document.getElementById("rev-pending-count").textContent = `${APP_STATE.result.summary.needs_review_count} giao dịch cần duyệt`;
+
+    document.getElementById("rev-unpaid-amt").textContent = fmt(unpaidAmt);
+    document.getElementById("rev-unpaid-count").textContent = `${APP_STATE.result.summary.unmatched_orders_count} đơn chưa thấy tiền`;
+
+    document.getElementById("rev-rate-text").textContent = `Đã thu: ${matchedPct}% | Chờ duyệt: ${pendingPct}% | Chưa thu: ${unpaidPct}%`;
+
+    document.getElementById("bar-matched").style.width = `${matchedPct}%`;
+    document.getElementById("bar-pending").style.width = `${pendingPct}%`;
+    document.getElementById("bar-unpaid").style.width = `${unpaidPct}%`;
 }
 
 function clearResultView() {

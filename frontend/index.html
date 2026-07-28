@@ -74,7 +74,11 @@
                 <div class="header-actions">
                     <button id="btn-load-demo" class="btn btn-quiet">
                         <span aria-hidden="true">↻</span>
-                        Thử dữ liệu mẫu
+                        Thử dữ liệu mẫu (8 đơn)
+                    </button>
+                    <button id="btn-load-demo-200" class="btn btn-quiet" style="border-color: #3b82f6; color: #1d4ed8;">
+                        <span aria-hidden="true">⚡</span>
+                        Nạp 200 mẫu test
                     </button>
                     <button id="btn-run-matching" class="btn btn-primary">
                         <span aria-hidden="true">→</span>
@@ -131,6 +135,50 @@
                             <div class="kpi-value" id="kpi-unpaid">0</div>
                             <div class="kpi-sub">Cần theo dõi tiếp</div>
                         </article>
+                    </div>
+
+                    <!-- REVENUE ANALYTICS SECTION -->
+                    <div class="section-card revenue-card" style="margin-top: 1.5rem; background: #ffffff; border-radius: 12px; padding: 1.25rem; border: 1px solid #e5e7eb; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+                        <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <div>
+                                <span class="eyebrow" style="color: #6b7280; font-size: 0.75rem; text-transform: uppercase; font-weight: 600;">Phân tích tài chính</span>
+                                <h3 style="margin: 0; font-size: 1.125rem;">Thống kê Doanh thu & Cơ cấu Dòng tiền</h3>
+                            </div>
+                            <span class="step-pill" style="background: #d1fae5; color: #065f46; padding: 4px 10px; border-radius: 16px; font-size: 0.8rem; font-weight: 600;">Phân tích Realtime</span>
+                        </div>
+                        <div class="revenue-analytics-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                            <div class="rev-card" style="background: #f9fafb; padding: 1rem; border-radius: 8px; border: 1px solid #f3f4f6;">
+                                <span style="font-size: 0.8rem; color: #4b5563; font-weight: 500;">Tổng doanh thu đơn hàng</span>
+                                <strong id="rev-total-amt" style="display: block; font-size: 1.25rem; color: #111827; margin: 4px 0;">0 đ</strong>
+                                <small id="rev-total-count" style="color: #6b7280;">0 đơn phát sinh</small>
+                            </div>
+                            <div class="rev-card" style="background: #ecfdf5; padding: 1rem; border-radius: 8px; border: 1px solid #a7f3d0;">
+                                <span style="font-size: 0.8rem; color: #065f46; font-weight: 500;">Doanh thu đã thu (Khớp tiền)</span>
+                                <strong id="rev-matched-amt" style="display: block; font-size: 1.25rem; color: #059669; margin: 4px 0;">0 đ</strong>
+                                <small id="rev-matched-pct" style="color: #047857;">Tỷ lệ: 0%</small>
+                            </div>
+                            <div class="rev-card" style="background: #fffbeb; padding: 1rem; border-radius: 8px; border: 1px solid #fde68a;">
+                                <span style="font-size: 0.8rem; color: #92400e; font-weight: 500;">Tiền đang chờ xác nhận</span>
+                                <strong id="rev-pending-amt" style="display: block; font-size: 1.25rem; color: #d97706; margin: 4px 0;">0 đ</strong>
+                                <small id="rev-pending-count" style="color: #b45309;">0 giao dịch mờ</small>
+                            </div>
+                            <div class="rev-card" style="background: #fef2f2; padding: 1rem; border-radius: 8px; border: 1px solid #fecaca;">
+                                <span style="font-size: 0.8rem; color: #991b1b; font-weight: 500;">Doanh thu chưa thu được</span>
+                                <strong id="rev-unpaid-amt" style="display: block; font-size: 1.25rem; color: #dc2626; margin: 4px 0;">0 đ</strong>
+                                <small id="rev-unpaid-count" style="color: #b91c1c;">0 đơn chưa chuyển khoản</small>
+                            </div>
+                        </div>
+                        <div class="revenue-bar-container" style="margin-top: 1.25rem;">
+                            <div class="revenue-bar-label" style="display: flex; justify-content: space-between; font-weight: 500; font-size: 0.85rem; margin-bottom: 0.5rem; color: #374151;">
+                                <span>Cơ cấu dòng tiền doanh thu</span>
+                                <span id="rev-rate-text">Đã thu: 0% | Chờ duyệt: 0% | Chưa thu: 0%</span>
+                            </div>
+                            <div class="revenue-progress-bar" style="height: 14px; border-radius: 7px; background: #e5e7eb; overflow: hidden; display: flex;">
+                                <div id="bar-matched" style="width: 0%; background: #10b981; transition: width 0.5s ease;" title="Đã thu"></div>
+                                <div id="bar-pending" style="width: 0%; background: #f59e0b; transition: width 0.5s ease;" title="Chờ duyệt"></div>
+                                <div id="bar-unpaid" style="width: 0%; background: #ef4444; transition: width 0.5s ease;" title="Chưa thu"></div>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="section-card ledger-card">

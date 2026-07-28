@@ -261,8 +261,14 @@ def reset_session(
     return {"status": "success"}
 
 
+from app.engine.sample_generator import generate_200_sample_data
+
 @router.get("/sample-data")
-def get_sample_data() -> Dict[str, List[Dict[str, Any]]]:
+def get_sample_data(count: int = 8) -> Dict[str, List[Dict[str, Any]]]:
+    if count >= 100:
+        orders, transfers = generate_200_sample_data()
+        return {"orders": orders, "transfers": transfers}
+        
     sample_orders = [
         {"order_id": "DH1001", "customer_name": "Nguyễn Văn An", "phone": "0912345678", "amount": 450000, "date": "2026-07-20 10:30"},
         {"order_id": "DH1002", "customer_name": "Trần Thị Bình", "phone": "0988776655", "amount": 1250000, "date": "2026-07-20 11:15"},
