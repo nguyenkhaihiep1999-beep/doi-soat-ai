@@ -51,7 +51,8 @@ function setActiveTab(tabId) {
 }
 
 function initEventListeners() {
-    document.getElementById("btn-load-demo").addEventListener("click", loadDemoData);
+    const btnDemo = document.getElementById("btn-load-demo");
+    if (btnDemo) btnDemo.addEventListener("click", loadDemoData);
     const btn200 = document.getElementById("btn-load-demo-200");
     if (btn200) btn200.addEventListener("click", loadDemoData200);
     document.getElementById("btn-run-matching").addEventListener("click", runMatchingEngine);
