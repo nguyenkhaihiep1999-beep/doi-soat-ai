@@ -191,6 +191,99 @@ async function loadDemoData200() {
         setBusy(false);
     }
 }
+async function runMatchingEngine() {
+    if (APP_STATE.isBusy) return;
+    if (!APP_STATE.sourceMode) {
+        showToast("Hãy nạp dữ liệu mẫu hoặc chọn hai file đối soát trước.", "warning");
+        setActiveTab("tab-upload");
+        return;
+    }
+    if (APP_STATE.sourceMode === "files" && (!APP_STATE.files.orders || !APP_STATE.files.transfers)) {
+        showToast("Cần chọn cả file đơn hàng và file sao kê ngân hàng.", "warning");
+        setActiveTab("tab-upload");
+        return;
+    }
+
+    setBusy(true, "Đang phân tích và ghép giao dịch...");
+    try {
+        await reconcileCurrentSource();
+        setActiveTab("tab-dashboard");
+        showToast("Đối soát hoàn tất. Các trường hợp cần chú ý đã được đánh dấu.", "success");
+    } catch (error) {
+        showToast(error.message, "error", 8000);
+    } finally {
+        setBusy(false);
+    }
+}
+
+async function reconcileCurrentSource() {
+    let response;
+    if (APP_STATE.sourceMode === "demo") {
+        response = await fetch(`${API_BASE}/reconcile-full`, {
+            method: "POST",
+            headers: sessionHeaders({ "Content-Type": "application/json" }),
+            body: JSON.stringify({
+                ...APP_STATE.demoPayload,
+                xml_content: demoXmlContent()
+            })
+        });
+    } else {
+        if (APP_STATE.filesDirty) {
+            await fetch(`${API_BASE}/reset-session`, { method: "POST", headers: sessionHeaders() });
+            APP_STATE.filesDirty = false;
+        }
+        const form = new FormData();
+        form.append("orders_file", APP_STATE.files.orders);
+        form.append("transfers_file", APP_STATE.files.transfers);
+        if (APP_STATE.files.xml) form.append("xml_file", APP_STATE.files.xml);
+        response = await fetch(`${API_BASE}/reconcile-files`, {
+            method: "POST",
+            headers: sessionHeaders(),
+            body: form
+        });
+    }
+
+    APP_STATE.result = await parseApiResponse(response);
+    updateUI();
+}
+
+async function parseApiResponse(response) {
+    let payload;
+    try {
+        payload = await response.json();
+    } catch {
+        throw new Error("Máy chủ trả về dữ liệu không hợp lệ.");
+    }
+    if (!response.ok) {
+        const detail = Array.isArray(payload.detail)
+            ? payload.detail.map((item) => item.msg).join(", ")
+            : payload.detail;
+        throw new Error(detail || "Không thể xử lý yêu cầu.");
+    }
+    return payload;
+}
+
+function demoXmlContent() {
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<HDon>
+  <DLHDonId="HD1001">
+    <TTChung>
+      <KHMSHDon>1</KHMSHDon>
+      <KHHDon>K26TAA</KHHDon>
+      <SHDon>0001001</SHDon>
+      <NLap>2026-07-20</NLap>
+    </TTChung>
+    <NDHDon>
+      <NBan><Ten>CÔNG TY TNHH ĐỐI SOÁT VÀ NGUYÊN TẮC THIẾT KẾ</Ten><MST>0109988776</MST></NBan>
+      <NMua><Ten>Nguyễn Văn An</Ten><MST></MST></NMua>
+      <DSHHang>
+        <HHDVu><TCat>Đơn hàng DH1001</TCat><STT>1</STT><Tien>450000</Tien></HHDVu>
+      </DSHHang>
+      <TToan><TgTTien>450000</TgTTien></TToan>
+    </NDHDon>
+  </DLHDonId>
+</HDon>`;
+}
 
 function updateUI() {
     const { summary } = APP_STATE.result;
