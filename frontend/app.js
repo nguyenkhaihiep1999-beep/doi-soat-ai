@@ -55,12 +55,22 @@ function initEventListeners() {
     if (btnDemo) btnDemo.addEventListener("click", loadDemoData);
     const btn200 = document.getElementById("btn-load-demo-200");
     if (btn200) btn200.addEventListener("click", loadDemoData200);
-    document.getElementById("btn-run-matching").addEventListener("click", runMatchingEngine);
-    document.getElementById("btn-export-excel").addEventListener("click", exportReportCSV);
+    const btnInline = document.getElementById("btn-load-demo-inline");
+    if (btnInline) btnInline.addEventListener("click", (e) => { e.preventDefault(); loadDemoData200(); });
+    const btnUploadTabDemo = document.getElementById("btn-upload-tab-demo");
+    if (btnUploadTabDemo) btnUploadTabDemo.addEventListener("click", loadDemoData200);
 
-    document.getElementById("file-orders").addEventListener("change", (event) => selectFile(event, "orders"));
-    document.getElementById("file-transfers").addEventListener("change", (event) => selectFile(event, "transfers"));
-    document.getElementById("file-xml").addEventListener("change", (event) => selectFile(event, "xml"));
+    const btnRun = document.getElementById("btn-run-matching");
+    if (btnRun) btnRun.addEventListener("click", runMatchingEngine);
+    const btnExport = document.getElementById("btn-export-excel");
+    if (btnExport) btnExport.addEventListener("click", exportReportCSV);
+
+    const fileOrders = document.getElementById("file-orders");
+    if (fileOrders) fileOrders.addEventListener("change", (event) => selectFile(event, "orders"));
+    const fileTransfers = document.getElementById("file-transfers");
+    if (fileTransfers) fileTransfers.addEventListener("change", (event) => selectFile(event, "transfers"));
+    const fileXml = document.getElementById("file-xml");
+    if (fileXml) fileXml.addEventListener("change", (event) => selectFile(event, "xml"));
 
     document.querySelectorAll(".filter-chip").forEach((chip) => {
         chip.addEventListener("click", () => {
@@ -539,16 +549,29 @@ function setBusy(busy, message = "") {
     const runButton = document.getElementById("btn-run-matching");
     const demoButton = document.getElementById("btn-load-demo");
     const demo200Button = document.getElementById("btn-load-demo-200");
-    if (runButton) {
-        runButton.disabled = busy;
-        runButton.classList.toggle("is-loading", busy);
-        if (!runButton.dataset.defaultText) runButton.dataset.defaultText = runButton.innerHTML;
-        runButton.innerHTML = busy
-            ? `<span class="spinner"></span>${escapeHtml(message || "Đang xử lý...")}`
-            : runButton.dataset.defaultText;
+    const demoUploadButton = document.getElementById("btn-upload-tab-demo");
+
+    const allButtons = [runButton, demoButton, demo200Button, demoUploadButton].filter(Boolean);
+
+    allButtons.forEach((btn) => {
+        btn.disabled = busy;
+        btn.classList.toggle("is-loading", busy);
+        if (!btn.dataset.defaultText) btn.dataset.defaultText = btn.innerHTML;
+    });
+
+    if (busy) {
+        if (message.includes("200")) {
+            if (demo200Button) demo200Button.innerHTML = `<span class="spinner"></span>${escapeHtml(message)}`;
+            if (demoUploadButton) demoUploadButton.innerHTML = `<span class="spinner"></span>${escapeHtml(message)}`;
+            if (runButton) runButton.innerHTML = `<span class="spinner"></span>Đang xử lý...`;
+        } else if (runButton) {
+            runButton.innerHTML = `<span class="spinner"></span>${escapeHtml(message || "Đang xử lý...")}`;
+        }
+    } else {
+        allButtons.forEach((btn) => {
+            if (btn.dataset.defaultText) btn.innerHTML = btn.dataset.defaultText;
+        });
     }
-    if (demoButton) demoButton.disabled = busy;
-    if (demo200Button) demo200Button.disabled = busy;
 }
 
 function showToast(message, type = "info", duration = 4000) {

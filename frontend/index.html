@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=1.2.0">
+    <link rel="stylesheet" href="styles.css?v=3.1.0-fix">
 </head>
 <body>
     <div class="app-layout">
@@ -205,7 +205,7 @@
                                 </thead>
                                 <tbody id="dashboard-table-body">
                                     <tr>
-                                        <td colspan="8" class="text-center empty-state">Chưa có dữ liệu. Thử dữ liệu mẫu để xem toàn bộ hành trình.</td>
+                                        <td colspan="8" class="text-center empty-state">Chưa có dữ liệu. <button id="btn-load-demo-inline" class="btn btn-sm btn-quiet" style="margin-left: 8px; color: #1d4ed8; font-weight: 600;">⚡ Nạp 200 dữ liệu mẫu</button></td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -214,12 +214,15 @@
                 </section>
 
                 <section id="tab-upload" class="tab-pane">
-                    <div class="section-lead">
-                        <span class="step-pill">Bước 02</span>
+                    <div class="section-lead" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
                         <div>
                             <h2>Đặt ba nguồn dữ liệu lên cùng một bàn.</h2>
                             <p>Hai file đầu là bắt buộc. XML có thể thêm sau nếu bạn muốn kiểm tra ba chiều.</p>
                         </div>
+                        <button id="btn-upload-tab-demo" class="btn btn-quiet" style="border-color: #3b82f6; color: #1d4ed8; font-weight: 600;">
+                            <span aria-hidden="true">⚡</span>
+                            Thử ngay với 200 dữ liệu mẫu
+                        </button>
                     </div>
                     <div class="upload-grid">
                         <article class="upload-box">
@@ -377,6 +380,6 @@
         </div>
     </div>
 
-    <script src="app.js?v=3.0.0"></script>
+    <script src="app.js?v=3.1.0-fix"></script>
 </body>
 </html>
