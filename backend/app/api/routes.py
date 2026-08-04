@@ -267,24 +267,4 @@ from app.engine.sample_generator import generate_200_sample_data
 def get_sample_data(count: int = 200) -> Dict[str, List[Dict[str, Any]]]:
     orders, transfers = generate_200_sample_data()
     return {"orders": orders, "transfers": transfers}
-        
-    sample_orders = [
-        {"order_id": "DH1001", "customer_name": "Nguyễn Văn An", "phone": "0912345678", "amount": 450000, "date": "2026-07-20 10:30"},
-        {"order_id": "DH1002", "customer_name": "Trần Thị Bình", "phone": "0988776655", "amount": 1250000, "date": "2026-07-20 11:15"},
-        {"order_id": "DH1003", "customer_name": "Lê Hoàng Cường", "phone": "0903112233", "amount": 320000, "date": "2026-07-20 14:00"},
-        {"order_id": "DH1004", "customer_name": "Phạm Minh Đức", "phone": "0971223344", "amount": 890000, "date": "2026-07-21 09:20"},
-        {"order_id": "DH1005", "customer_name": "Vũ Anh Dung", "phone": "0934556677", "amount": 600000, "date": "2026-07-21 15:45"},
-        {"order_id": "DH1006", "customer_name": "Hoàng Tuyết Mai", "phone": "0966889900", "amount": 1500000, "date": "2026-07-22 08:30"},
-        {"order_id": "DH1007", "customer_name": "Đặng Quốc Hùng", "phone": "0918223344", "amount": 2100000, "date": "2026-07-22 16:10"},
-        {"order_id": "DH1008", "customer_name": "Ngô Bích Ngọc", "phone": "0944551122", "amount": 750000, "date": "2026-07-23 10:00"},
-    ]
-    sample_transfers = [
-        {"tx_id": "FT26072001", "description": "CK TIEN DON DH1001 NGUYEN VAN AN", "amount": 450000, "date": "2026-07-20 10:35"},
-        {"tx_id": "FT26072002", "description": "Tran Thi Binh chuyen khoan DH1002", "amount": 1250000, "date": "2026-07-20 11:20"},
-        {"tx_id": "FT26072003", "description": "Le Hoang Cuong tra tien don hang", "amount": 320000, "date": "2026-07-20 14:10"},
-        {"tx_id": "FT26072101", "description": "CK DON HANG DH1004 PHAM MINH DUC", "amount": 850000, "date": "2026-07-21 09:30"},
-        {"tx_id": "FT26072102", "description": "CHUYEN KHOAN MOI 0934556677", "amount": 600000, "date": "2026-07-21 16:00"},
-        {"tx_id": "FT26072201", "description": "CK HANG HOANG TUYET MAI DH1006", "amount": 1500000, "date": "2026-07-22 08:45"},
-        {"tx_id": "FT26072301", "description": "TIEN HANG KHONG RO NOI DUNG", "amount": 1200000, "date": "2026-07-23 11:00"},
-    ]
-    return {"orders": sample_orders, "transfers": sample_transfers}
+

@@ -538,13 +538,17 @@ function setBusy(busy, message = "") {
     APP_STATE.isBusy = busy;
     const runButton = document.getElementById("btn-run-matching");
     const demoButton = document.getElementById("btn-load-demo");
-    runButton.disabled = busy;
-    demoButton.disabled = busy;
-    runButton.classList.toggle("is-loading", busy);
-    if (!runButton.dataset.defaultText) runButton.dataset.defaultText = runButton.innerHTML;
-    runButton.innerHTML = busy
-        ? `<span class="spinner"></span>${escapeHtml(message || "Đang xử lý...")}`
-        : runButton.dataset.defaultText;
+    const demo200Button = document.getElementById("btn-load-demo-200");
+    if (runButton) {
+        runButton.disabled = busy;
+        runButton.classList.toggle("is-loading", busy);
+        if (!runButton.dataset.defaultText) runButton.dataset.defaultText = runButton.innerHTML;
+        runButton.innerHTML = busy
+            ? `<span class="spinner"></span>${escapeHtml(message || "Đang xử lý...")}`
+            : runButton.dataset.defaultText;
+    }
+    if (demoButton) demoButton.disabled = busy;
+    if (demo200Button) demo200Button.disabled = busy;
 }
 
 function showToast(message, type = "info", duration = 4000) {
